@@ -2,7 +2,7 @@ import type { Candidato, Posicion, PostulacionBody } from '../tipos/tipos';
 
 const BASE_URL = 'https://botfilter-h5ddh6dye8exb7ha.centralus-01.azurewebsites.net';
 
-// Convierte el objeto de errores de la API en un mensaje legible
+// mensaje legible de errores de la API
 function parsearErrorApi(datos: unknown, estadoHttp: number): string {
   if (!datos || typeof datos !== 'object') {
     return `Error ${estadoHttp}`;
@@ -39,7 +39,6 @@ function parsearErrorApi(datos: unknown, estadoHttp: number): string {
     }
   }
 
-  // Caso simple: { message: "..." } o { error: "..." }
   const mensajeSimple =
     (typeof cuerpo.message === 'string' && cuerpo.message) ||
     (typeof cuerpo.error === 'string' && cuerpo.error) ||
@@ -50,7 +49,7 @@ function parsearErrorApi(datos: unknown, estadoHttp: number): string {
   return `Error ${estadoHttp}: ${JSON.stringify(datos)}`;
 }
 
-// Step 2: Obtener datos del candidato por email
+// GET step 2
 export async function obtenerCandidato(email: string): Promise<Candidato> {
   const respuesta = await fetch(
     `${BASE_URL}/api/candidate/get-by-email?email=${encodeURIComponent(email)}`
@@ -66,7 +65,7 @@ export async function obtenerCandidato(email: string): Promise<Candidato> {
   return datos;
 }
 
-// Step 3: Obtener lista de posiciones abiertas
+// GET step 3
 export async function obtenerPosiciones(): Promise<Posicion[]> {
   const respuesta = await fetch(`${BASE_URL}/api/jobs/get-list`);
 
@@ -80,7 +79,7 @@ export async function obtenerPosiciones(): Promise<Posicion[]> {
   return datos;
 }
 
-// Step 5: Enviar postulación
+// POST step 5
 export async function enviarPostulacion(body: PostulacionBody): Promise<{ ok: boolean }> {
   const respuesta = await fetch(`${BASE_URL}/api/candidate/apply-to-job`, {
     method: 'POST',

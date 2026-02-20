@@ -23,5 +23,5 @@ export interface PostulacionBody {
   repoUrl: string;
 }
 
-// Estados posibles de una postulación por posición
+// Estados posibles
 export type EstadoPostulacion = 'inactivo' | 'cargando' | 'exito' | 'error';
